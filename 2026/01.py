@@ -13,9 +13,7 @@ def part_1(data):
 
 def part_2(data):
     return functools.reduce(
-        operator.mul,
-        [x[0] for x in sorted(collections.Counter(map(int, data)).items(), key=lambda y: y[1])][:3],
-        1,
+        operator.mul, [x[0] for x in collections.Counter(map(int, data)).most_common()[-3:]], 1
     )
 
 
